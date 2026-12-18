@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f0">
+<title>设计师资料补充与确认 | SoDesign</title>
+<style>
+  :root {
+    --paper: #f8f6f0;
+    --panel: #fffefa;
+    --ink: #332f2a;
+    --text: #514d47;
+    --muted: #736e65;
+    --line: #e4dfd5;
+    --edge: #d8d2c7;
+    --accent: #90603e;
+    --sand: #eee5d8;
+    --serif: Georgia, "Times New Roman", "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", serif;
+    --bar: 0px;
+    scroll-padding-top: calc(var(--bar) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.6 "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  h1, h2, h3, p, blockquote { margin: 0 }
+  .wrap { width: min(1120px, 90%); margin-inline: auto }
+  .line-icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  [hidden] { display: none !important }
+  a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer }
+  a { text-decoration: none; color: inherit }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+  ::selection { background: #e8d5bc; color: var(--ink) }
+
+  /* Masthead */
+  header { border-bottom: 1px solid var(--line) }
+  .masthead, .brand, .status, .hero, .eyebrow { display: flex; align-items: center }
+  .masthead { min-height: 76px; justify-content: space-between; gap: 12px }
+  .brand { gap: 10px; font: 600 29px/1 var(--serif); letter-spacing: -1.1px }
+  .mark { width: 32px; height: 36px; color: var(--accent) }
+  .brand small {
+    margin-left: 8px;
+    padding-left: 18px;
+    border-left: 1px solid #d0c9bc;
+    color: var(--muted);
+    font: 400 13px/1.35 "PingFang SC", "Microsoft YaHei", sans-serif;
+    letter-spacing: .17em;
+  }
+  .status { gap: 7px; font-size: 13px; color: #686b59 }
+  .status svg { width: 18px; height: 18px; color: #707c60 }
+  .status.warn, .warn svg { color: #9c4825 }
+  .hero { gap: 24px; justify-content: space-between; padding: 30px 0 36px }
+  .interior { display: block; width: 41%; height: auto; flex-shrink: 0 }
+  .eyebrow { gap: 13px; color: var(--accent); font: 500 11px/1.5 Arial, sans-serif; letter-spacing: .2em }
+  .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor }
+  h1 {
+    font: 600 clamp(32px, 3.6vw, 46px)/1.38 var(--serif);
+    letter-spacing: .045em;
+    margin: 13px 0 15px;
+  }
+  .hero p { font-size: 15px; line-height: 1.9; letter-spacing: .01em; color: #686158 }
+  .hero p span { display: block }
+
+  /* Section index */
+  .layout { display: grid; grid-template-columns: 23% minmax(0, 1fr); gap: 4%; align-items: start }
+  aside { position: sticky; top: 20px; padding: 12px 0; z-index: 2; background: var(--paper) }
+  .progress { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; margin: 0 13px }
+  .progress strong { font-size: 15px; letter-spacing: .04em }
+  #total, nav small, h2 small { font-variant-numeric: tabular-nums; font-weight: 400; font-size: 13px; color: var(--muted) }
+  #filled { color: var(--accent); font-size: 16px; font-weight: 600 }
+  .track { grid-column: 1/-1; height: 4px; background: #e5dfd4; border-radius: 4px; overflow: hidden }
+  #meter { width: 0; height: 100%; background: #996b49; transition: width .2s ease }
+  nav { display: grid; gap: 5px; margin-top: 25px }
+  nav a, .jump { display: flex; align-items: center; gap: 14px; padding: 0 14px; border-radius: 7px; color: var(--text) }
+  nav a { height: 54px; font-size: 15px; letter-spacing: .035em }
+  nav small { margin-left: auto; letter-spacing: .02em }
+  nav .line-icon { color: #70695f }
+  nav [aria-current] { font-weight: 600; background: var(--sand) }
+  nav [aria-current], nav [aria-current] .line-icon, nav [aria-current] small { color: #865736 }
+  .jump { margin: 22px 12px 0; border-top: 1px solid var(--line); padding: 19px 2px 0; border-radius: 0; font-size: 14px; color: var(--muted) }
+  .jump svg { width: 18px }
+  .jump:hover { color: var(--accent) }
+
+  /* Checklist */
+  section {
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 0 clamp(24px, 3vw, 40px);
+    border: 1px solid var(--line);
+  }
+  section + section { margin-top: 24px }
+  summary { display: block; list-style: none }
+  summary::-webkit-details-marker { display: none }
+  h2 { display: flex; align-items: center; min-height: 82px; gap: 15px; font-size: 23px; letter-spacing: .055em }
+  h2 span { color: var(--accent); font: 400 28px/1 var(--serif); letter-spacing: .01em }
+  h2 b { display: flex; align-items: center; gap: 16px; font-weight: 600 }
+  h2 b::before { content: ""; height: 20px; width: 1px; background: #d7c7b5 }
+  h2 small { margin-left: auto; letter-spacing: .02em }
+  h2::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: 0 4px 4px 2px;
+    border: solid var(--muted);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  details[open] h2::after { transform: rotate(225deg); margin-bottom: -4px }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 26px;
+    border-top: 1px solid var(--line);
+    padding: 26px 0 36px;
+  }
+  .fields > * { grid-column: 1/-1; min-width: 0 }
+  .fields > .half { grid-column: auto }
+  .row { display: flex; flex-direction: column; justify-content: space-between; gap: 11px }
+  .row strong { display: block; font-size: 16px; font-weight: 600; letter-spacing: .025em }
+  .row p, .fields > p { font-size: 14px; line-height: 1.7; color: var(--muted) }
+  .row p { margin-top: 4px }
+  h3 { font-size: 19px; font-weight: 600; color: #805435; letter-spacing: .02em }
+  h3:not(:first-child) { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 32px }
+  h3 + p { margin-top: -21px }
+  blockquote {
+    margin-top: 12px;
+    padding: 11px 18px;
+    border-left: 2px solid #c7ad90;
+    color: var(--text);
+    background: #f8f5ee;
+    font-size: 15px;
+    white-space: pre-line;
+    line-height: 1.8;
+  }
+
+  /* Form controls */
+  input, textarea, button { font: inherit; color: inherit }
+  .entry, textarea, .opts label, button {
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    background: #fffefa;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .entry, textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 15px;
+    line-height: 1.5;
+    resize: vertical;
+    appearance: none;
+    background: #fff;
+  }
+  .entry { height: 48px }
+  ::placeholder { color: #7a746c; font-size: 14px; opacity: 1 }
+  .entry:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #a87e511a;
+  }
+  .attachment { position: relative }
+  .attachment .line-icon { position: absolute; left: 15px; top: 14px; color: var(--muted); pointer-events: none }
+  .attachment .entry { padding-left: 44px }
+  .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+  .opts label {
+    min-height: 46px;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .opts input { margin: 0; width: 17px; height: 17px; cursor: pointer; accent-color: var(--accent) }
+  .opts label:has(:checked) { border-color: #ae8260; background: #f5ede2; color: #764b2e; font-weight: 600 }
+  .opts + textarea { margin-top: 10px }
+  .counter { display: block; text-align: right; font-size: 12px; margin-top: 4px; color: var(--muted) }
+
+  /* Export */
+  footer { margin: 26px 0 58px }
+  .actions { display: flex; align-items: center; gap: 14px }
+  button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    min-height: 50px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .actions button { flex: 1 }
+  #download { background: #38372f; color: white; border-color: #38372f }
+  #feedback { min-height: 24px; text-align: center; color: var(--muted); margin-top: 14px; font-size: 13px }
+  dialog { width: min(92%, 580px); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 22px }
+  dialog::backdrop { background: #332f2a66 }
+  dialog textarea { margin: 14px 0 }
+  dialog button { width: 100% }
+  @media (hover: hover) {
+    nav a:not([aria-current]):hover { background: #f1ede5 }
+    .entry:hover, textarea:hover, .opts label:hover, button:hover { border-color: #ac8c70 }
+    #download:hover { background: #535145 }
+  }
+
+  @media (max-width: 980px) {
+    .wrap { width: 93% }
+    .layout { grid-template-columns: 23% minmax(0, 1fr); gap: 3% }
+    nav a { padding: 0 10px; gap: 10px }
+    .hero p { font-size: 14px }
+    .hero { gap: 15px }
+    .interior { width: 38% }
+  }
+  @media (max-width: 840px) {
+    :root { --bar: 90px }
+    .wrap { width: min(92%, 720px) }
+    .masthead { min-height: 65px }
+    .layout { display: block }
+    .hero { padding: 25px 0 22px }
+    .hero p span { display: inline }
+    h1 { font-size: 30px; margin: 10px 0 }
+    aside { top: 0; padding: 0; margin-bottom: 18px; border-bottom: 1px solid var(--edge) }
+    .progress { height: 40px; margin: 0; grid-template-columns: auto auto 1fr; padding-right: 104px; gap: 12px }
+    .progress strong, #total, #filled, .jump { font-size: 13px }
+    .track { grid-column: auto; height: 3px }
+    .jump { position: absolute; top: 0; right: 0; height: 40px; padding: 0; border: none; margin: 0; gap: 5px }
+    .jump svg { width: 16px }
+    nav { grid-template-columns: repeat(4, auto) auto; gap: 0; justify-content: space-between; margin: 0 }
+    nav a { font-size: 15px; height: 48px; padding: 0; border-radius: 0; letter-spacing: 0 }
+    nav [aria-current] { background: none; box-shadow: 0 2px var(--accent) }
+    nav small, nav .line-icon { display: none }
+  }
+  @media (max-width: 660px) {
+    .wrap { width: calc(100% - 36px) }
+    .masthead { min-height: 60px }
+    .brand { font-size: 23px; gap: 7px }
+    .brand small, .eyebrow { display: none }
+    .mark { width: 25px; height: 29px }
+    .status { font-size: 12px; gap: 5px }
+    .status svg { width: 16px; height: 16px }
+    .hero { flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px 0 12px }
+    h1 { font-size: clamp(24px, 7vw, 32px); margin: 0 0 10px; letter-spacing: .025em }
+    .hero p { font-size: 14px; line-height: 1.8 }
+    .interior { width: min(74%, 295px); align-self: center }
+    aside { margin-bottom: 14px }
+    nav a { font-size: clamp(12px, 3.35vw, 15px) }
+    section { padding: 0 18px; border-radius: 11px }
+    section + section { margin-top: 16px }
+    h2 { min-height: 64px; gap: 11px; font-size: 20px }
+    h2 span { font-size: 24px }
+    h2 b { gap: 11px }
+    h2 small { font-size: 12px }
+    h3 { font-size: 17px }
+    .fields { grid-template-columns: minmax(0, 1fr); padding: 20px 0 26px; gap: 24px }
+    h3 + p { margin-top: -17px }
+    .row { gap: 10px }
+    .row p { margin-top: 3px }
+    .opts, .actions { gap: 8px }
+    .opts label { font-size: 14px; gap: 6px }
+    .opts input { width: 16px; height: 16px }
+    .entry, textarea { padding-inline: 12px }
+    .actions button { font-size: 14px; gap: 6px; padding: 10px 1px }
+    footer { margin: 20px 0 calc(24px + env(safe-area-inset-bottom)) }
+  }
+  @media (max-width: 365px) {
+    .wrap { width: calc(100% - 24px) }
+    .progress { gap: 7px; padding-right: 94px }
+    section { padding: 0 13px }
+    .opts { gap: 5px }
+    .opts label { font-size: 13px; gap: 4px }
+    .opts input { width: 15px; height: 15px }
+    .status { font-size: 11px }
+  }
+  @media (max-height: 490px) {
+    :root { --bar: 0px }
+    aside { position: relative; top: 0 }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important }
+  }
+
+  .prefill, .choice { display:block; color:var(--accent); font-size:13px; margin:8px 0 5px }
+  .choice { color:var(--muted); margin-top:12px }
+  textarea + textarea { margin-top:10px }
+  .drop { width:100%; border:1px dashed #bda88e; background:#faf7f0; color:#805435; flex-wrap:wrap; gap:4px 12px; padding:14px 8px }
+  .drop span { font-size:13px; color:var(--muted) }
+  .drop:hover, .drop.over { background:var(--sand); border-color:var(--accent) }
+  .files { display:grid; gap:9px; min-width:0 }
+  .file { display:flex; align-items:center; gap:12px; font-size:14px; overflow-wrap:anywhere }
+  .file img { width:76px; height:76px; object-fit:contain; background:var(--paper); border-radius:5px }
+  .file button { margin-left:auto; flex:none; padding:6px 12px; min-height:42px }
+  .files:empty, .error:empty { display:none }
+  .error, #warning { color:#934623; font-size:13px; overflow-wrap:anywhere }
+  #warning { padding:8px; background:#f9e9d9 }
+  button:disabled { opacity:.55; cursor:wait }
+</style>
+</head>
+
+<body>
+<header>
+  <div class="masthead wrap">
+    <div class="brand">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="1.65">
+        <path d="M2 33V16a14 14 0 0 1 28 0v17H2ZM8 33V16a8 8 0 0 1 8-8v25m0-20a8 8 0 0 1 8 8v12"/>
+      </svg>
+      SoDesign<small>住宅室内设计</small>
+    </div>
+    <div class="status" role="status">
+      <svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path id="statusIcon" d="m8 12 2.8 2.8L16.5 9"/></svg>
+      <span id="save">草稿自动保存至本机</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow" lang="en">WEBSITE CHECKLIST</div>
+      <h1>设计师资料补充与确认</h1>
+      <p>请逐项补充个人网站资料，已有内容无误请选择「确认」。<span>请补全草稿中的〔〕内容，不公开的信息可选或填「不展示」。<span>资料仅保存在本机，填完请生成提交包。</span></span></p>
+    </div>
+    <svg class="interior" viewBox="0 0 500 230" fill="none" stroke="#78634e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <defs>
+        <linearGradient id="sunlight" x2="1" y2=".2">
+          <stop stop-color="#ebdfca"/><stop offset="1" stop-color="#ebdfca" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="linen" x2="0" y2="1">
+          <stop stop-color="#fffdf6"/><stop offset="1" stop-color="#ecdfce"/>
+        </linearGradient>
+        <pattern id="oak" width="4" height="10" patternUnits="userSpaceOnUse">
+          <path d="M1 0v10" stroke="#866449" stroke-width=".7"/>
+        </pattern>
+        <g id="leaf" fill="#898868" stroke-width=".55">
+          <path d="M0 0Q-8-4-5-17Q2-9 0 0Z"/>
+        </g>
+      </defs>
+      <!-- Daylight and linen curtains -->
+      <path d="M70 24h78l204 157H70zm111 0h36l204 157h-36z" fill="url(#sunlight)" stroke="none" opacity=".7"/>
+      <path d="M18 182h468M40 186h127m245 0h53" stroke-width=".8"/>
+      <path d="M48 21v155m8-159v162m0-92h37m-37 5h32M38 123V63m0 68v15M61 16h61" stroke-width=".8" stroke="#b3a18b"/>
+      <path d="M69 16q2 65-7 163 4 3 10 0 6 5 13 1 6 4 12 0 10 3 14-2-9-83-9-162" fill="#efe7da"/>
+      <path d="M76 16q-1 60-5 163m12-163L82 67l-5 110m10-161-2 164m8-164 4 164m1-164 7 161m-15-30v24" stroke="#ab937b" stroke-width=".85"/>
+      <!-- Framed print -->
+      <path d="M203 36h69v78h-69z" fill="#dac8b3" stroke="none" opacity=".45"/>
+      <path d="M200 33h69v78h-69z" fill="#e8d8c3"/>
+      <path d="M203 36h63v72h-63z" fill="#fffcf6" stroke-width=".65"/>
+      <g stroke="none">
+        <path d="M210 43h49v58h-49z" fill="#f5eddf"/>
+        <circle cx="239" cy="64" r="13.5" fill="#bd8058"/>
+        <path d="M210 60q22 5 25 22t24 14v5h-49z" fill="#d8ba96"/>
+        <path d="M210 94q10-16 25-12t24-8v27h-49z" fill="#928a73"/>
+        <path d="M210 91q17-5 33 10h-33z" fill="#635b4e"/>
+      </g>
+      <!-- Paper pendant -->
+      <path d="M142 4v48m-4 2v-5h8v5m-8 49v2h8v-2"/>
+      <path d="M135 52c-34 5-34 46 0 51h14c34-5 34-46 0-51z" fill="#fffbef"/>
+      <path d="M125 56q17 3 34 0m-40 5q23 3 46 0m-49 5q26 3 52 0m-54 5q28 3 56 0m-57 5q29 3 58 0m-58 5q29 3 58 0m-57 5q28 3 56 0m-54 5q26 3 52 0m-47 5q21 3 42 0m-33 4q12 2 24 0" stroke="#bca78a" stroke-width=".7"/>
+      <!-- Low oak cabinet -->
+      <path d="M315 182h149l11 6H303z" fill="#d2bfa8" stroke="none" opacity=".5"/>
+      <path d="M322 173v9h3l2-9m110 0 2 9h3v-9" fill="#b28b64"/>
+      <path d="M311 139h142v36H311z" fill="#dfbf99"/>
+      <path d="M309 138h145v4H309zm2 34h142v3H311z" fill="#c3986e"/>
+      <path d="M314 142h77v30h-77z" fill="url(#oak)" stroke-width=".8"/>
+      <path d="M352 142v30m3-30v30m36-15h62m-36-11h8m-8 15h8" stroke-width="1"/>
+      <path d="M326 137v-4h36v4m-33-4v-4h34v4" fill="#fffaf0"/>
+      <path d="M333 129q-10 0-11-9h30q-2 9-12 9z" fill="#746757"/>
+      <!-- Olive branches -->
+      <path d="M404 121q-1-25-14-41l-9-19-10-8m28 43-17-6-15-17m26 10 1-16-7-28m-5 51-22-4m28-38-11-10m28 76q2-32 23-58l16-15m-29 35 1-29 8-15m-8 14-9-15m16 29 22-3 12-11m-26 7 5-20m-28 45 24-6 14-5m-29 11 20 1" stroke="#73684e"/>
+      <use href="#leaf" transform="translate(371 53) rotate(-56)"/>
+      <use href="#leaf" transform="translate(379 59) rotate(-5) scale(.8)"/>
+      <use href="#leaf" transform="translate(389 47) rotate(24)"/>
+      <use href="#leaf" transform="translate(387 39) rotate(-21) scale(1.2)"/>
+      <use href="#leaf" transform="translate(377 38) rotate(-60)"/>
+      <use href="#leaf" transform="translate(394 66) rotate(33) scale(.8)"/>
+      <use href="#leaf" transform="translate(381 88) rotate(-90)"/>
+      <use href="#leaf" transform="translate(367 73) rotate(-38) scale(.85)"/>
+      <use href="#leaf" transform="translate(360 86) rotate(-73)"/>
+      <use href="#leaf" transform="translate(389 92) rotate(-117) scale(.85)"/>
+      <use href="#leaf" transform="translate(407 32) rotate(-34) scale(.9)"/>
+      <use href="#leaf" transform="translate(424 33) rotate(18) scale(1.1)"/>
+      <use href="#leaf" transform="translate(416 48) rotate(53)"/>
+      <use href="#leaf" transform="translate(436 34) rotate(-5) scale(.9)"/>
+      <use href="#leaf" transform="translate(444 41) rotate(43) scale(1.25)"/>
+      <use href="#leaf" transform="translate(444 41) rotate(85) scale(.85)"/>
+      <use href="#leaf" transform="translate(445 58) rotate(79)"/>
+      <use href="#leaf" transform="translate(457 47) rotate(65) scale(.85)"/>
+      <use href="#leaf" transform="translate(446 68) rotate(48)"/>
+      <use href="#leaf" transform="translate(437 80) rotate(108)"/>
+      <use href="#leaf" transform="translate(416 77) rotate(-26) scale(.8)"/>
+      <path d="M399 105h12v8c0 4 9 4 9 13 0 5-2 9-6 12h-18c-11-8-6-19 0-21q3-2 3-4z" fill="#c9ad8d"/>
+      <path d="M400 116q-9 5-6 13m2 4 1 1" stroke="#f4ead9" stroke-width="2"/>
+      <!-- Rug, sofa and cushions -->
+      <path d="M104 183h250l48 32H35z" fill="#eee3d2" stroke="#ae9a81" stroke-width=".8"/>
+      <path d="M74 203h270M56 210h328M19 215h413m-312 5h118m77 0h68M11 190h55m365 6h39" stroke="#bca68d" stroke-width=".75"/>
+      <path d="M92 185h218l30 12H65z" fill="#c3a98b" opacity=".4" stroke="none"/>
+      <path d="M92 181v13h5l2-13m189 0 2 13h5v-13" fill="#93765c"/>
+      <path d="M92 153v-19q0-7 8-7h190q6 0 6 8v35H92z" fill="#e5d3bc"/>
+      <path d="M104 161l-2-29q-1-9 6-10 36-4 78-1 7 0 7 8v32zm90 0 1-33q0-7 7-7 39-4 78 1 7 1 6 8l-2 31z" fill="url(#linen)"/>
+      <path d="M107 151l-6-21 9 2q13-6 30-4l8-3-1 9q8 10 6 25l4 4-44 1z" fill="#d4af86"/>
+      <path d="M111 138l-3-4m34 2 2-5m-29 28-4-8m37 7-2-4" stroke-width=".75"/>
+      <path d="M133 162q5-17 19-24l3-5 9 4q12 2 18 9l6 1-7 16z" fill="#fffaf0"/>
+      <path d="M240 160q-2-7 6-24v-6l9 2q16-3 28 3l7-1-4 7-5 22z" fill="#a5a089"/>
+      <path d="M251 135l2 4m30 0-3 4m-36 15 3-7m-88-12 1 4" stroke-width=".8"/>
+      <path d="M88 169h217v17H88z" fill="#e3d2ba"/>
+      <path d="M102 166q0-6 7-6 45-3 79 0 6 0 6 6v4q0 4-5 4h-84zm92 0q0-6 8-6 40-3 79 0 6 0 6 6v8h-87q-6 0-6-5z" fill="#fffaf0"/>
+      <path d="M82 185v-32q0-7 7-7h11q7 0 7 7v32zm201 0v-32q0-7 7-7h11q7 0 7 7v32z" fill="url(#linen)"/>
+      <path d="M87 151q2-2 5-2h6m190 2q2-2 5-2h6m-189 29h98m-34-14h14m13 0h26" stroke="#c4ac90" stroke-width=".75"/>
+      <!-- Coffee table -->
+      <ellipse cx="260" cy="206" rx="71" ry="4" fill="#b49a7f" stroke="none" opacity=".35"/>
+      <path d="M229 190v14q25 6 51 0v-14" fill="#ae825e"/>
+      <path d="M234 193v11m5-11v12m5-12v12m5-12v13m5-13v13m5-13v13m5-13v13m5-13v12m5-12v12" stroke-width=".8"/>
+      <path d="M187 183c0-8 135-8 135 0v5c0 8-135 8-135 0z" fill="#d3ab83"/>
+      <ellipse cx="254.5" cy="183" rx="67.5" ry="5.8" fill="#edcda9"/>
+      <path d="M215 183v-4h37v4zm4-4v-4h35v4z" fill="#fff9ec"/>
+      <path d="M272 181q-7-1-7-12h14q0 11-7 12zm7-10h3q5 5-4 6" fill="#fffcf5"/>
+    </svg>
+  </div>
+  <div class="layout">
+    <aside>
+      <div class="progress">
+        <strong>填写进度</strong>
+        <span id="total"><b id="filled">0</b> / <span id="amount">99</span> 项</span>
+        <div class="track" aria-hidden="true"><div id="meter"></div></div>
+      </div>
+      <nav aria-label="清单分类">
+        <a href="#group1" aria-current="location"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>个人资料<small></small></a>
+        <a href="#group2"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.6 3h3.1l2 5-2.4 2.5a14.6 14.6 0 0 0 6.3 6.2l2.4-2.4 5 2v3.1c0 1-.8 1.8-1.8 1.7A18 18 0 0 1 2.9 4.8C2.8 3.8 3.6 3 4.6 3Z"/></svg>联系方式<small></small></a>
+        <a href="#group3"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M10 3v9H3m7-4h5m4 0h2m-5 13v-7h5M10 21v-4"/></svg>案例资料<small></small></a>
+        <a href="#group4"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8zM14 3v5h5M8.5 12h7m-7 4h5"/></svg>文案确认<small></small></a>
+        <a href="#group5"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5c2.8 1.8 5.6 3 8 3.5v5c0 5-3.5 8.7-8 10.5C7.5 19.7 4 16 4 11V6c2.4-.5 5.2-1.7 8-3.5Z"/><path d="m8.5 11.8 2.4 2.4 4.8-5"/></svg>授权与上线<small></small></a>
+      </nav>
+      <a class="jump" href="#export"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 21h16"/></svg>跳至导出</a>
+      <p hidden role="alert" id="warning"></p>
+    </aside>
+    <div>
+    <form autocomplete="off">
+
+      <section id="group1">
+        <details open>
+        <summary><h2><span>01</span><b>个人资料</b><small></small></h2></summary>
+        <div class="fields">
+          <div class="row half">
+            <div><strong><label id="q1" for="a1">中文姓名</label></strong>
+              <div id="d1"><p>网站公开使用的真实姓名或设计师署名。</p></div>
+            </div>
+            <input class="entry" id="a1" name="a1" aria-describedby="d1" placeholder="请输入中文姓名">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q2" for="a2">英文姓名</label></strong>
+              <div id="d2"><p>英文名或姓名拼音，确认大小写及排列方式。</p></div>
+            </div>
+            <input class="entry" id="a2" name="a2" aria-describedby="d2" placeholder="请输入英文名或拼音">
+          </div>
+          <div class="row">
+            <div><strong id="q3">个人头衔</strong>
+              <div id="d3"><p>目前为「主持设计师 · 创始人」，请确认是否准确。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q3" aria-describedby="d3">
+                <label><input type="radio" name="a3" value="确认">确认</label>
+                <label><input type="radio" name="a3" value="需修改">需修改</label>
+                <label><input type="radio" name="a3" value="不展示">不展示</label>
+              </div>
+              <textarea name="note3" hidden rows="2" aria-label="个人头衔补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q4" for="a4">个人照片</label></strong>
+              <div id="d4"><p>提供一张高清竖幅肖像照，建议 4:5 比例、自然光、素墙背景。</p></div>
+            </div>
+            <div class="attachment"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 13 4-4m-5.5 9.5-1 1a4.25 4.25 0 0 1-6-6l5-5a4.25 4.25 0 0 1 6 0m3-3 1-1a4.25 4.25 0 0 1 6 6l-5 5a4.25 4.25 0 0 1-6 0" transform="translate(1.2 1.2) scale(.9)"/></svg><input class="entry" id="a4" name="a4" aria-describedby="d4" placeholder="填写照片文件名或链接"></div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q5" for="a5">个人简介第一段</label></strong>
+              <div id="d5"><p>80–120 字，介绍从业年限、教育或工作背景、为什么选择住宅设计。</p></div>
+            </div>
+            <div><small class="prefill">已预填草稿，可直接使用或修改</small><textarea id="a5" name="a5" aria-describedby="d5" placeholder="介绍你的从业经历和选择住宅设计的原因" rows="5">我是〔姓名〕，SoDesign 主持设计师，常驻广州。此前在〔教育或过往工作背景〕，从事室内设计〔从业年限〕年，完成过〔项目数量〕个空间项目。后来把重心留给住宅，因为家不必急着好看——把每天经过的动线和停下来的角落理顺，日子才会住得安稳。</textarea><small class="counter" id="bioCount">0 字</small></div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q6" for="a6">个人简介第二段</label></strong>
+              <div id="d6"><p>介绍自己的设计方法、设计理念，或一个让自己坚持至今的想法。</p></div>
+            </div>
+            <small class="prefill">已预填草稿，可直接使用或修改</small><textarea id="a6" name="a6" aria-describedby="d6" placeholder="分享你的设计方法或理念" rows="6">动笔之前，我习惯先理清人一天的轨迹：早晨从哪扇窗醒来，回家后物件放在哪里，一家人何时围坐、何时各自安静。格局和比例站稳了，材料便不必多，光也自然有了落脚处。这些年始终坚持一件事：不在图纸上把空间填满，留出余地，让住进来之后的器物、书本与日常习惯慢慢长出来。</textarea>
+          </div>
+          <div class="row half">
+            <div><strong><label id="q7" for="a7">从业年限</label></strong>
+              <div id="d7"><p>实际从事室内设计的年数。</p></div>
+            </div>
+            <input class="entry" id="a7" name="a7" aria-describedby="d7" placeholder="例如 8 年" inputmode="numeric">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q8" for="a8">完成项目数量</label></strong>
+              <div id="d8"><p>截至目前已完成的项目总数。</p></div>
+            </div>
+            <input class="entry" id="a8" name="a8" aria-describedby="d8" placeholder="例如 35 个" inputmode="numeric">
+          </div>
+          <div class="row">
+            <div><strong><label id="q9" for="a9">服务区域</label></strong>
+              <div id="d9"><p>确认是广州、粤港澳大湾区、全国，还是其他范围。</p></div>
+            </div>
+            <input class="entry" id="a9" name="a9" aria-describedby="d9" placeholder="例如 广州及粤港澳大湾区">
+          </div>
+          <div class="row">
+            <div><strong id="q10">工作室所在地</strong>
+              <div id="d10"><p>目前统一使用「广州 / Guangzhou」，请确认。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q10" aria-describedby="d10">
+                <label><input type="radio" name="a10" value="确认">确认</label>
+                <label><input type="radio" name="a10" value="需修改">需修改</label>
+                <label><input type="radio" name="a10" value="不展示">不展示</label>
+              </div>
+              <textarea name="note10" hidden rows="2" aria-label="工作室所在地补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+        </div>
+        </details>
+      </section>
+      <section id="group2">
+        <details open>
+        <summary><h2><span>02</span><b>联系方式</b><small></small></h2></summary>
+        <div class="fields">
+          <div class="row half">
+            <div><strong><label id="q11" for="a11">微信号</label></strong>
+              <div id="d11"><p>用于接受客户咨询的微信账号。</p></div>
+            </div>
+            <input class="entry" id="a11" name="a11" aria-describedby="d11" placeholder="请输入微信号">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q12" for="a12">微信二维码</label></strong>
+              <div id="d12"><p>提供清晰、可正常扫码添加的二维码原图，建议 PNG 格式。</p></div>
+            </div>
+            <div class="attachment"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 13 4-4m-5.5 9.5-1 1a4.25 4.25 0 0 1-6-6l5-5a4.25 4.25 0 0 1 6 0m3-3 1-1a4.25 4.25 0 0 1 6 6l-5 5a4.25 4.25 0 0 1-6 0" transform="translate(1.2 1.2) scale(.9)"/></svg><input class="entry" id="a12" name="a12" aria-describedby="d12" placeholder="填写二维码文件名或链接"></div>
+          </div>
+          <div class="row half">
+            <div><strong><label id="q13" for="a13">联系电话</label></strong>
+              <div id="d13"><p>可公开、可接听客户咨询的号码。</p></div>
+            </div>
+            <input class="entry" id="a13" name="a13" aria-describedby="d13" placeholder="请输入联系电话" inputmode="tel">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q14" for="a14">联系邮箱</label></strong>
+              <div id="d14"><p>用于接收项目咨询的有效邮箱。</p></div>
+            </div>
+            <input class="entry" id="a14" name="a14" aria-describedby="d14" placeholder="请输入联系邮箱" inputmode="email">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q15" for="a15">小红书号</label></strong>
+              <div id="d15"><p>对外展示的小红书账号。</p></div>
+            </div>
+            <input class="entry" id="a15" name="a15" aria-describedby="d15" placeholder="请输入小红书号">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q16" for="a16">工作室地址</label></strong>
+              <div id="d16"><p>提供可公开的详细地址，或注明只展示到城市、行政区。</p></div>
+            </div>
+            <input class="entry" id="a16" name="a16" aria-describedby="d16" placeholder="填写可公开的地址或区域">
+          </div>
+          <div class="row">
+            <div><strong id="q17">微信添加备注</strong>
+              <div id="d17"><p>目前要求客户备注「住宅设计」，请确认是否合适。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q17" aria-describedby="d17">
+                <label><input type="radio" name="a17" value="确认">确认</label>
+                <label><input type="radio" name="a17" value="需修改">需修改</label>
+                <label><input type="radio" name="a17" value="不展示">不展示</label>
+              </div>
+              <textarea name="note17" hidden rows="2" aria-label="微信添加备注补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+        </div>
+        </details>
+      </section>
+      <section id="group3">
+        <details open>
+        <summary><h2><span>03</span><b>案例资料</b><small></small></h2></summary>
+        <div class="fields">
+          <h3>01｜和光 Softened Light</h3>
+          <p>现有素材为 5 张效果图、1 张平面图。</p>
+          <div class="row">
+            <div><strong id="q18">项目名称</strong>
+              <div id="d18"><p>确认「和光 / Softened Light」是否采用。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q18" aria-describedby="d18">
+                <label><input type="radio" name="a18" value="确认">确认</label>
+                <label><input type="radio" name="a18" value="需修改">需修改</label>
+                <label><input type="radio" name="a18" value="不展示">不展示</label>
+              </div>
+              <textarea name="note18" hidden rows="2" aria-label="项目名称补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q19">项目地点</strong>
+              <div id="d19"><p>目前为广州，请确认。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q19" aria-describedby="d19">
+                <label><input type="radio" name="a19" value="确认">确认</label>
+                <label><input type="radio" name="a19" value="需修改">需修改</label>
+                <label><input type="radio" name="a19" value="不展示">不展示</label>
+              </div>
+              <textarea name="note19" hidden rows="2" aria-label="项目地点补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q20">住宅类型</strong>
+              <div id="d20"><p>目前为平层住宅，请确认。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q20" aria-describedby="d20">
+                <label><input type="radio" name="a20" value="确认">确认</label>
+                <label><input type="radio" name="a20" value="需修改">需修改</label>
+                <label><input type="radio" name="a20" value="不展示">不展示</label>
+              </div>
+              <textarea name="note20" hidden rows="2" aria-label="住宅类型补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q21" for="a21">项目面积</label></strong>
+              <div id="d21"><p>提供实际面积（㎡），注明建筑面积或套内面积。</p></div>
+            </div>
+            <input class="entry" id="a21" name="a21" aria-describedby="d21" placeholder="例如 套内面积 98 ㎡">
+          </div>
+          <div class="row">
+            <div><strong id="q22">项目年份</strong>
+              <div id="d22"><p>目前为 2026 年，请确认。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q22" aria-describedby="d22">
+                <label><input type="radio" name="a22" value="确认">确认</label>
+                <label><input type="radio" name="a22" value="需修改">需修改</label>
+                <label><input type="radio" name="a22" value="不展示">不展示</label>
+              </div>
+              <textarea name="note22" hidden rows="2" aria-label="项目年份补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q23" for="a23">项目阶段</label></strong>
+              <div id="d23"><p>方案设计、施工中、已完工或其他实际状态。</p></div>
+            </div>
+            <input class="entry" id="a23" name="a23" aria-describedby="d23" placeholder="填写当前项目阶段">
+          </div>
+          <div class="row">
+            <div><strong id="q24">项目介绍</strong>
+              <div id="d24"><p>确认以柔和光线、樱桃木、白墙和纸灯为核心的设计描述是否准确，补充真实设计思路及屋主需求。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q24" aria-describedby="d24">
+                <label><input type="radio" name="a24" value="确认">确认</label>
+                <label><input type="radio" name="a24" value="需修改">需修改</label>
+                <label><input type="radio" name="a24" value="不展示">不展示</label>
+              </div>
+              <textarea name="note24" hidden rows="2" aria-label="项目介绍补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q25">材料与细节</strong>
+              <div id="d25"><p>核实樱桃木饰面、圆纸灯、木格玻璃门、青绿色方砖、厨房上翻玻璃窗、柜底藏灯等描述。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q25" aria-describedby="d25">
+                <label><input type="radio" name="a25" value="确认">确认</label>
+                <label><input type="radio" name="a25" value="需修改">需修改</label>
+                <label><input type="radio" name="a25" value="不展示">不展示</label>
+              </div>
+              <textarea name="note25" hidden rows="2" aria-label="材料与细节补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q26">名称出处</strong>
+              <div id="d26"><p>确认是否保留「和其光，同其尘。」及《道德经》第四章的引用。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q26" aria-describedby="d26">
+                <label><input type="radio" name="a26" value="确认">确认</label>
+                <label><input type="radio" name="a26" value="需修改">需修改</label>
+                <label><input type="radio" name="a26" value="不展示">不展示</label>
+              </div>
+              <textarea name="note26" hidden rows="2" aria-label="名称出处补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q27">施工图</strong>
+              <div id="d27"><p>确认全套共 16 页是否准确，以及当前节选的平面布置图是否适合公开。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q27" aria-describedby="d27">
+                <label><input type="radio" name="a27" value="确认">确认</label>
+                <label><input type="radio" name="a27" value="需修改">需修改</label>
+                <label><input type="radio" name="a27" value="不展示">不展示</label>
+              </div>
+              <textarea name="note27" hidden rows="2" aria-label="施工图补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q28">图片编排</strong>
+              <div id="d28"><p>确认封面、起居、餐厨及玄关图片的选择、顺序和图注。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q28" aria-describedby="d28">
+                <label><input type="radio" name="a28" value="确认">确认</label>
+                <label><input type="radio" name="a28" value="需修改">需修改</label>
+                <label><input type="radio" name="a28" value="不展示">不展示</label>
+              </div>
+              <textarea name="note28" hidden rows="2" aria-label="图片编排补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <h3>02｜林隐 Hidden Grove</h3>
+          <p>现有素材为 13 张效果图，暂无平面图。</p>
+          <div class="row">
+            <div><strong id="q29">项目名称</strong>
+              <div id="d29"><p>确认「林隐 / Hidden Grove」是否采用。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q29" aria-describedby="d29">
+                <label><input type="radio" name="a29" value="确认">确认</label>
+                <label><input type="radio" name="a29" value="需修改">需修改</label>
+                <label><input type="radio" name="a29" value="不展示">不展示</label>
+              </div>
+              <textarea name="note29" hidden rows="2" aria-label="项目名称补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row half">
+            <div><strong><label id="q30" for="a30">项目地点</label></strong>
+              <div id="d30"><p>提供所在城市。</p></div>
+            </div>
+            <input class="entry" id="a30" name="a30" aria-describedby="d30" placeholder="请输入所在城市">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q31" for="a31">住宅类型</label></strong>
+              <div id="d31"><p>提供实际户型，如平层、复式、独栋等。</p></div>
+            </div>
+            <input class="entry" id="a31" name="a31" aria-describedby="d31" placeholder="例如 复式住宅">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q32" for="a32">项目面积</label></strong>
+              <div id="d32"><p>提供实际面积（㎡），注明建筑面积或套内面积。</p></div>
+            </div>
+            <input class="entry" id="a32" name="a32" aria-describedby="d32" placeholder="例如 建筑面积 120 ㎡">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q33" for="a33">项目年份</label></strong>
+              <div id="d33"><p>提供实际设计或完工年份。</p></div>
+            </div>
+            <input class="entry" id="a33" name="a33" aria-describedby="d33" placeholder="请输入年份" inputmode="numeric">
+          </div>
+          <div class="row">
+            <div><strong><label id="q34" for="a34">项目阶段</label></strong>
+              <div id="d34"><p>方案设计、施工中、已完工或其他实际状态。</p></div>
+            </div>
+            <input class="entry" id="a34" name="a34" aria-describedby="d34" placeholder="填写当前项目阶段">
+          </div>
+          <div class="row">
+            <div><strong id="q35">项目介绍</strong>
+              <div id="d35"><p>确认「窗外是树，屋里是梁」的设计主题及树林景观描述是否符合实际，补充真实设计思路及屋主需求。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q35" aria-describedby="d35">
+                <label><input type="radio" name="a35" value="确认">确认</label>
+                <label><input type="radio" name="a35" value="需修改">需修改</label>
+                <label><input type="radio" name="a35" value="不展示">不展示</label>
+              </div>
+              <textarea name="note35" hidden rows="2" aria-label="项目介绍补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q36">材料与细节</strong>
+              <div id="d36"><p>核实木梁吊顶、整面木饰面、灰色石材地面、石材岛台、梁间藏灯、长条窗、赭红餐椅、玻璃砖墙及种植池等描述。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q36" aria-describedby="d36">
+                <label><input type="radio" name="a36" value="确认">确认</label>
+                <label><input type="radio" name="a36" value="需修改">需修改</label>
+                <label><input type="radio" name="a36" value="不展示">不展示</label>
+              </div>
+              <textarea name="note36" hidden rows="2" aria-label="材料与细节补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q37" for="a37">平面图（可选）</label></strong>
+              <div id="d37"><p>如希望展示，请提供可公开的平面布置图或施工图 PDF，并注明需要展示的页码。</p></div>
+            </div>
+            <textarea id="a37" name="a37" aria-describedby="d37" placeholder="填写文件名或链接及展示页码" rows="3"></textarea>
+          </div>
+          <div class="row">
+            <div><strong id="q38">图片编排</strong>
+              <div id="d38"><p>确认封面、起居、餐厨、过道及楼梯图片的选择、顺序和图注。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q38" aria-describedby="d38">
+                <label><input type="radio" name="a38" value="确认">确认</label>
+                <label><input type="radio" name="a38" value="需修改">需修改</label>
+                <label><input type="radio" name="a38" value="不展示">不展示</label>
+              </div>
+              <textarea name="note38" hidden rows="2" aria-label="图片编排补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <h3>03｜同檐 Under One Eave</h3>
+          <p>现有素材为 27 张效果图、4 张平面图，包含两组地板方案对比。</p>
+          <div class="row">
+            <div><strong id="q39">项目名称</strong>
+              <div id="d39"><p>确认「同檐 / Under One Eave」是否采用。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q39" aria-describedby="d39">
+                <label><input type="radio" name="a39" value="确认">确认</label>
+                <label><input type="radio" name="a39" value="需修改">需修改</label>
+                <label><input type="radio" name="a39" value="不展示">不展示</label>
+              </div>
+              <textarea name="note39" hidden rows="2" aria-label="项目名称补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q40" for="a40">项目地点</label></strong>
+              <div id="d40"><p>提供所在城市。</p></div>
+            </div>
+            <input class="entry" id="a40" name="a40" aria-describedby="d40" placeholder="请输入所在城市">
+          </div>
+          <div class="row">
+            <div><strong id="q41">住宅类型</strong>
+              <div id="d41"><p>目前为「三层独栋 · 屋顶露台」，请确认。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q41" aria-describedby="d41">
+                <label><input type="radio" name="a41" value="确认">确认</label>
+                <label><input type="radio" name="a41" value="需修改">需修改</label>
+                <label><input type="radio" name="a41" value="不展示">不展示</label>
+              </div>
+              <textarea name="note41" hidden rows="2" aria-label="住宅类型补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q42" for="a42">项目面积</label></strong>
+              <div id="d42"><p>提供实际面积（㎡），注明面积计算范围及是否包含露台。</p></div>
+            </div>
+            <input class="entry" id="a42" name="a42" aria-describedby="d42" placeholder="填写面积、计算范围以及是否包含露台">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q43" for="a43">项目年份</label></strong>
+              <div id="d43"><p>目前暂填 2024 年，请提供准确年份。</p></div>
+            </div>
+            <input class="entry" id="a43" name="a43" aria-describedby="d43" placeholder="请输入准确年份" inputmode="numeric">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q44" for="a44">项目阶段</label></strong>
+              <div id="d44"><p>方案设计、施工中、已完工或其他实际状态。</p></div>
+            </div>
+            <input class="entry" id="a44" name="a44" aria-describedby="d44" placeholder="填写当前项目阶段">
+          </div>
+          <div class="row">
+            <div><strong id="q45">项目介绍</strong>
+              <div id="d45"><p>确认「三代人，一个屋檐」的家庭结构及设计主题是否符合实际，补充真实设计思路及屋主需求。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q45" aria-describedby="d45">
+                <label><input type="radio" name="a45" value="确认">确认</label>
+                <label><input type="radio" name="a45" value="需修改">需修改</label>
+                <label><input type="radio" name="a45" value="不展示">不展示</label>
+              </div>
+              <textarea name="note45" hidden rows="2" aria-label="项目介绍补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q46">一层布局</strong>
+              <div id="d46"><p>核实客餐厅、中西厨、书房、内院及楼梯下儿童活动区。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q46" aria-describedby="d46">
+                <label><input type="radio" name="a46" value="确认">确认</label>
+                <label><input type="radio" name="a46" value="需修改">需修改</label>
+                <label><input type="radio" name="a46" value="不展示">不展示</label>
+              </div>
+              <textarea name="note46" hidden rows="2" aria-label="一层布局补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q47">二层布局</strong>
+              <div id="d47"><p>核实长辈房、两间儿童房、卫生间及水吧。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q47" aria-describedby="d47">
+                <label><input type="radio" name="a47" value="确认">确认</label>
+                <label><input type="radio" name="a47" value="需修改">需修改</label>
+                <label><input type="radio" name="a47" value="不展示">不展示</label>
+              </div>
+              <textarea name="note47" hidden rows="2" aria-label="二层布局补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q48">三层布局</strong>
+              <div id="d48"><p>核实主卧、衣帽间、主卫、书房、茶桌及儿童房。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q48" aria-describedby="d48">
+                <label><input type="radio" name="a48" value="确认">确认</label>
+                <label><input type="radio" name="a48" value="需修改">需修改</label>
+                <label><input type="radio" name="a48" value="不展示">不展示</label>
+              </div>
+              <textarea name="note48" hidden rows="2" aria-label="三层布局补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q49">屋顶布局</strong>
+              <div id="d49"><p>核实屋顶露台及天幕下餐厅的描述。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q49" aria-describedby="d49">
+                <label><input type="radio" name="a49" value="确认">确认</label>
+                <label><input type="radio" name="a49" value="需修改">需修改</label>
+                <label><input type="radio" name="a49" value="不展示">不展示</label>
+              </div>
+              <textarea name="note49" hidden rows="2" aria-label="屋顶布局补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q50">材料与细节</strong>
+              <div id="d50"><p>核实浅色木饰面、灰色大理石、暖色灯带、电梯及儿童房衣柜造型。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q50" aria-describedby="d50">
+                <label><input type="radio" name="a50" value="确认">确认</label>
+                <label><input type="radio" name="a50" value="需修改">需修改</label>
+                <label><input type="radio" name="a50" value="不展示">不展示</label>
+              </div>
+              <textarea name="note50" hidden rows="2" aria-label="材料与细节补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q51">地板方案对比</strong>
+              <div id="d51"><p>确认鱼骨拼与工字拼的名称、图片对应关系、对比说明，以及是否需要注明最终采用的方案。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q51" aria-describedby="d51">
+                <label><input type="radio" name="a51" value="确认">确认</label>
+                <label><input type="radio" name="a51" value="需修改">需修改</label>
+                <label><input type="radio" name="a51" value="不展示">不展示</label>
+              </div>
+              <textarea name="note51" hidden rows="2" aria-label="地板方案对比补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q52">施工图</strong>
+              <div id="d52"><p>确认全套共 45 页是否准确，以及一层、二层、三层、天面四张平面图是否适合公开。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q52" aria-describedby="d52">
+                <label><input type="radio" name="a52" value="确认">确认</label>
+                <label><input type="radio" name="a52" value="需修改">需修改</label>
+                <label><input type="radio" name="a52" value="不展示">不展示</label>
+              </div>
+              <textarea name="note52" hidden rows="2" aria-label="施工图补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q53">图片编排</strong>
+              <div id="d53"><p>确认封面、各楼层图片、方案对比图的选择、顺序和图注。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q53" aria-describedby="d53">
+                <label><input type="radio" name="a53" value="确认">确认</label>
+                <label><input type="radio" name="a53" value="需修改">需修改</label>
+                <label><input type="radio" name="a53" value="不展示">不展示</label>
+              </div>
+              <textarea name="note53" hidden rows="2" aria-label="图片编排补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+        </div>
+        </details>
+      </section>
+      <section id="group4">
+        <details open>
+        <summary><h2><span>04</span><b>文案确认</b><small></small></h2></summary>
+        <div class="fields">
+          <h3>4.1 品牌定位</h3>
+          <div class="row">
+            <div><strong id="q54">品牌名称</strong>
+              <div id="d54"><p>确认统一使用「SoDesign」。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q54" aria-describedby="d54">
+                <label><input type="radio" name="a54" value="确认">确认</label>
+                <label><input type="radio" name="a54" value="需修改">需修改</label>
+                <label><input type="radio" name="a54" value="不展示">不展示</label>
+              </div>
+              <textarea name="note54" hidden rows="2" aria-label="品牌名称补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q55">网站名称</strong>
+              <div id="d55"><p>确认「SoDesign · 住宅室内设计」。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q55" aria-describedby="d55">
+                <label><input type="radio" name="a55" value="确认">确认</label>
+                <label><input type="radio" name="a55" value="需修改">需修改</label>
+                <label><input type="radio" name="a55" value="不展示">不展示</label>
+              </div>
+              <textarea name="note55" hidden rows="2" aria-label="网站名称补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q56">品牌简介</strong>
+              <div id="d56"><p>确认以下用于网站介绍及搜索展示的文字。</p>
+<blockquote>SoDesign 住宅室内设计工作室。从平面、动线、光与材料出发，做安静耐住的家。</blockquote></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q56" aria-describedby="d56">
+                <label><input type="radio" name="a56" value="确认">确认</label>
+                <label><input type="radio" name="a56" value="需修改">需修改</label>
+                <label><input type="radio" name="a56" value="不展示">不展示</label>
+              </div>
+              <textarea name="note56" hidden rows="2" aria-label="品牌简介补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q57">品牌标语</strong>
+              <div id="d57"><p>确认中英文版本。</p>
+<blockquote>留一处开口，让日常进来。
+Leave an opening, let everyday life in.</blockquote></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q57" aria-describedby="d57">
+                <label><input type="radio" name="a57" value="确认">确认</label>
+                <label><input type="radio" name="a57" value="需修改">需修改</label>
+                <label><input type="radio" name="a57" value="不展示">不展示</label>
+              </div>
+              <textarea name="note57" hidden rows="2" aria-label="品牌标语补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q58">品牌含义</strong>
+              <div id="d58"><p>确认是否采用「So，是『素』」的品牌诠释，取自广州话「素」与 So 的近音。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q58" aria-describedby="d58">
+                <label><input type="radio" name="a58" value="确认">确认</label>
+                <label><input type="radio" name="a58" value="需修改">需修改</label>
+                <label><input type="radio" name="a58" value="不展示">不展示</label>
+              </div>
+              <textarea name="note58" hidden rows="2" aria-label="品牌含义补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q59">品牌落款</strong>
+              <div id="d59"><p>确认「SoDesign · 住宅室内设计 · 广州 23°08′N」是否保留。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q59" aria-describedby="d59">
+                <label><input type="radio" name="a59" value="确认">确认</label>
+                <label><input type="radio" name="a59" value="需修改">需修改</label>
+                <label><input type="radio" name="a59" value="不展示">不展示</label>
+              </div>
+              <textarea name="note59" hidden rows="2" aria-label="品牌落款补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <h3>4.2 首页品牌故事</h3>
+          <p>请逐句确认以下六幕文案是否符合个人设计理念。</p>
+          <div class="row">
+            <div><strong id="q60">人 Person</strong>
+              <div id="d60"><p>先有人。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q60" aria-describedby="d60">
+                <label><input type="radio" name="a60" value="确认">确认</label>
+                <label><input type="radio" name="a60" value="需修改">需修改</label>
+                <label><input type="radio" name="a60" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note60" rows="2" aria-label="人 Person备选文案" placeholder="请填写修改内容">墙立起来之前，先有人。</textarea><textarea hidden rows="1" name="extra60" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q61">屋 Walls</strong>
+              <div id="d61"><p>再有屋。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q61" aria-describedby="d61">
+                <label><input type="radio" name="a61" value="确认">确认</label>
+                <label><input type="radio" name="a61" value="需修改">需修改</label>
+                <label><input type="radio" name="a61" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note61" rows="2" aria-label="屋 Walls备选文案" placeholder="请填写修改内容">四壁围合，安静有了边界。</textarea><textarea hidden rows="1" name="extra61" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q62">口 Opening</strong>
+              <div id="d62"><p>留一处开口，让日常进来。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q62" aria-describedby="d62">
+                <label><input type="radio" name="a62" value="确认">确认</label>
+                <label><input type="radio" name="a62" value="需修改">需修改</label>
+                <label><input type="radio" name="a62" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note62" rows="2" aria-label="口 Opening备选文案" placeholder="请填写修改内容">留一处开口，让风与天光进来。</textarea><textarea hidden rows="1" name="extra62" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q63">路 Path</strong>
+              <div id="d63"><p>路，顺着人的习惯走。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q63" aria-describedby="d63">
+                <label><input type="radio" name="a63" value="确认">确认</label>
+                <label><input type="radio" name="a63" value="需修改">需修改</label>
+                <label><input type="radio" name="a63" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note63" rows="2" aria-label="路 Path备选文案" placeholder="请填写修改内容">屋里的路，只顺着每天的脚步。</textarea><textarea hidden rows="1" name="extra63" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q64">空 Void</strong>
+              <div id="d64"><p>中间空着，日子才住得进来。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q64" aria-describedby="d64">
+                <label><input type="radio" name="a64" value="确认">确认</label>
+                <label><input type="radio" name="a64" value="需修改">需修改</label>
+                <label><input type="radio" name="a64" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note64" rows="2" aria-label="空 Void备选文案" placeholder="请填写修改内容">不把房间填满，日子才放得下。</textarea><textarea hidden rows="1" name="extra64" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q65">素 So</strong>
+              <div id="d65"><p>So，是「素」。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q65" aria-describedby="d65">
+                <label><input type="radio" name="a65" value="确认">确认</label>
+                <label><input type="radio" name="a65" value="需修改">需修改</label>
+                <label><input type="radio" name="a65" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note65" rows="2" aria-label="素 So备选文案" placeholder="请填写修改内容">退去多余，只留原本的底色。</textarea><textarea hidden rows="1" name="extra65" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <p>附加文字也请一并确认。</p>
+          <div class="row">
+            <div><strong id="q66">天光描述</strong>
+              <div id="d66"><p>随访客当地时间变化的天光描述。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q66" aria-describedby="d66">
+                <label><input type="radio" name="a66" value="确认">确认</label>
+                <label><input type="radio" name="a66" value="需修改">需修改</label>
+                <label><input type="radio" name="a66" value="不展示">不展示</label>
+              </div>
+              <textarea name="note66" hidden rows="2" aria-label="天光描述补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q67">《道德经》引文</strong>
+              <div id="d67"><p>「凿户牖以为室，当其无，有室之用。」——《道德经》第十一章。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q67" aria-describedby="d67">
+                <label><input type="radio" name="a67" value="确认">确认</label>
+                <label><input type="radio" name="a67" value="需修改">需修改</label>
+                <label><input type="radio" name="a67" value="不展示">不展示</label>
+              </div>
+              <textarea name="note67" hidden rows="2" aria-label="《道德经》引文补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q68">完工寄语</strong>
+              <div id="d68"><p>「完工那天，不该是这个家最满的一天。」</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q68" aria-describedby="d68">
+                <label><input type="radio" name="a68" value="确认">确认</label>
+                <label><input type="radio" name="a68" value="需修改">需修改</label>
+                <label><input type="radio" name="a68" value="不展示">不展示</label>
+              </div>
+              <textarea name="note68" hidden rows="2" aria-label="完工寄语补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <h3>4.3 首页「三件事」</h3>
+          <div class="row">
+            <div><strong id="q69">光 Light</strong>
+              <div id="d69"><p>光有深浅就好。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q69" aria-describedby="d69">
+                <label><input type="radio" name="a69" value="确认">确认</label>
+                <label><input type="radio" name="a69" value="需修改">需修改</label>
+                <label><input type="radio" name="a69" value="不展示">不展示</label>
+              </div>
+              <textarea name="note69" hidden rows="2" aria-label="光 Light补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q70">材 Material</strong>
+              <div id="d70"><p>手碰到的地方，留给材料。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q70" aria-describedby="d70">
+                <label><input type="radio" name="a70" value="确认">确认</label>
+                <label><input type="radio" name="a70" value="需修改">需修改</label>
+                <label><input type="radio" name="a70" value="不展示">不展示</label>
+              </div>
+              <textarea name="note70" hidden rows="2" aria-label="材 Material补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q71">间 Space</strong>
+              <div id="d71"><p>空出来的地方，留给人。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q71" aria-describedby="d71">
+                <label><input type="radio" name="a71" value="确认">确认</label>
+                <label><input type="radio" name="a71" value="需修改">需修改</label>
+                <label><input type="radio" name="a71" value="不展示">不展示</label>
+              </div>
+              <textarea name="note71" hidden rows="2" aria-label="间 Space补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q72">设计关键词</strong>
+              <div id="d72"><p>确认是否以「光、材、间」作为个人设计方法的三个核心关键词。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q72" aria-describedby="d72">
+                <label><input type="radio" name="a72" value="确认">确认</label>
+                <label><input type="radio" name="a72" value="需修改">需修改</label>
+                <label><input type="radio" name="a72" value="不展示">不展示</label>
+              </div>
+              <textarea name="note72" hidden rows="2" aria-label="设计关键词补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <h3>4.4 关于页设计理念</h3>
+          <div class="row">
+            <div><strong id="q73">设计理念原文</strong>
+              <div id="d73"><p>确认以下文字是否符合本人的设计理念，如需修改请提供替换文案。</p>
+<blockquote>先看怎么住，再谈长什么样。
+
+动笔之前，先看清日常的节奏：何时相聚，何时独处，人在屋里怎么走动。
+
+秩序定下来，其余的就能退后。</blockquote></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q73" aria-describedby="d73">
+                <label><input type="radio" name="a73" value="确认">确认</label>
+                <label><input type="radio" name="a73" value="需修改">需修改</label>
+                <label><input type="radio" name="a73" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note73" rows="6" aria-label="设计理念原文备选文案" placeholder="请填写修改内容">做一间能久住的屋子，重在取舍，不在添置。我们把精力留在三件事上：理光，让一天的明暗在墙面与梁间缓缓走过；择材，把手常触及的地方交给木、石原本的触感；定间，在墙体、门窗与动线之间留一处开口，让风、视线和日常的动静自然穿过。当多余的修饰退后，房间便安静下来，生活也就有了安放之处。</textarea><textarea hidden rows="1" name="extra73" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <h3>4.5 服务内容与交付范围</h3>
+          <div class="row">
+            <div><strong id="q74">01 方案设计</strong>
+              <div id="d74"><p>确认是否包含平面布局、动线规划及空间比例设计。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q74" aria-describedby="d74">
+                <label><input type="radio" name="a74" value="确认">确认</label>
+                <label><input type="radio" name="a74" value="需修改">需修改</label>
+                <label><input type="radio" name="a74" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note74" rows="3" aria-label="01 方案设计备选文案" placeholder="请填写修改内容">从家庭成员的日常习惯出发，梳理平面布局、生活动线与空间比例，把家的基本秩序先立稳。</textarea><textarea hidden rows="1" name="extra74" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q75">02 效果图与材料</strong>
+              <div id="d75"><p>确认是否包含空间效果图、主要材料及色彩方案。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q75" aria-describedby="d75">
+                <label><input type="radio" name="a75" value="确认">确认</label>
+                <label><input type="radio" name="a75" value="需修改">需修改</label>
+                <label><input type="radio" name="a75" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note75" rows="3" aria-label="02 效果图与材料备选文案" placeholder="请填写修改内容">通过空间效果图与实物材样推敲光影、材质与色调关系，让落地后的气氛在动工前便清晰可感。</textarea><textarea hidden rows="1" name="extra75" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q76" for="a76">03 施工图深化</label></strong>
+              <div id="d76"><p>提供实际交付的图纸清单，确认是否包含平面图、立面图、节点详图、灯位图、水电点位图等。</p></div>
+            </div>
+            <small class="prefill">已预填草稿，可直接使用或修改</small><textarea id="a76" name="a76" aria-describedby="d76" placeholder="请列出实际交付的图纸" rows="6">将方案拆解为平面、立面、水电灯位及收口节点等全套施工图纸，为现场准确落地留下清晰依据。
+
+平面布置图、砌筑与拆改图、天花灯位图、水电点位图、立面索引图、木作及收口节点详图。</textarea>
+          </div>
+          <div class="row">
+            <div><strong><label id="q77" for="a77">04 驻场配合</label></strong>
+              <div id="d77"><p>确认是否提供该项服务、正式服务名称，以及施工期间的到场方式、次数、关键节点和配合内容。</p></div>
+            </div>
+            <small class="prefill">已预填草稿，可直接使用或修改</small><textarea id="a77" name="a77" aria-describedby="d77" placeholder="填写服务名称、次数与配合方式等" rows="10">在交底、放线、隐蔽工程、木作及收口等关键节点到场核对尺寸、光位与材样，及时处理现场偏差，守住空间原有的比例与分寸。
+
+正式服务名称：驻场配合（备选：施工配合 / 落地跟进）
+到场方式与频次：施工周期内约〔到场次数〕次关键节点现场配合，覆盖图纸交底、水电放线、木作复尺、主要材样上墙确认及收口复核；异地项目采用线上交底结合〔异地到场安排〕。
+服务边界说明：侧重设计意图与收口细节的落地核对，不含第三方工程监理及材料代采。</textarea>
+          </div>
+          <div class="row">
+            <div><strong><label id="q78" for="a78">单独委托</label></strong>
+              <div id="d78"><p>明确以上四项服务哪些可以单独委托，哪些需要打包委托。</p></div>
+            </div>
+            <textarea id="a78" name="a78" aria-describedby="d78" placeholder="说明可单独委托和需打包委托的服务" rows="3"></textarea>
+          </div>
+          <div class="row">
+            <div><strong><label id="q79" for="a79">其他服务</label></strong>
+              <div id="d79"><p>如现有四项未涵盖实际业务，请补充服务名称和简短说明。</p></div>
+            </div>
+            <textarea id="a79" name="a79" aria-describedby="d79" placeholder="补充其他服务名称及说明，如无可填「无」" rows="3"></textarea>
+          </div>
+          <h3>4.6 联系页及咨询规则</h3>
+          <div class="row half">
+            <div><strong><label id="q80" for="a80">首次沟通</label></strong>
+              <div id="d80"><p>是否收费，如收费请提供收费方式。</p></div>
+            </div>
+            <small class="prefill">已预填草稿，可直接使用或修改</small><textarea id="a80" name="a80" aria-describedby="d80" placeholder="请说明是否收费及收费方式" rows="2">〔首次沟通方式及是否收费说明〕</textarea>
+          </div>
+          <div class="row half">
+            <div><strong><label id="q81" for="a81">回复时间</label></strong>
+              <div id="d81"><p>通常多久回复咨询，是否有固定工作时间。</p></div>
+            </div>
+            <small class="prefill">已预填草稿，可直接使用或修改</small><textarea id="a81" name="a81" aria-describedby="d81" placeholder="填写通常回复时间及工作时间" rows="2">通常会在〔回复时效〕内回复（工作时间：〔工作时间〕）</textarea>
+          </div>
+          <div class="row half">
+            <div><strong><label id="q82" for="a82">接单区域</label></strong>
+              <div id="d82"><p>接受哪些城市或地区的项目，是否接受异地项目。</p></div>
+            </div>
+            <small class="prefill">已预填草稿，可直接使用或修改</small><textarea id="a82" name="a82" aria-describedby="d82" placeholder="填写接单范围与异地服务情况" rows="2">〔服务区域，如：广州及粤港澳大湾区，可承接部分异地项目〕</textarea>
+          </div>
+          <div class="row half">
+            <div><strong><label id="q83" for="a83">起接面积</label></strong>
+              <div id="d83"><p>是否设最低项目面积，如有请提供具体数值。</p></div>
+            </div>
+            <small class="prefill">已预填草稿，可直接使用或修改</small><textarea id="a83" name="a83" aria-describedby="d83" placeholder="填写最低面积要求，如无可填「不限」" rows="2">〔起接面积，如无限制可删去此项〕</textarea>
+          </div>
+          <div class="row">
+            <div><strong id="q84">咨询前准备资料</strong>
+              <div id="d84"><p>确认是否需要客户提前提供以下信息。</p>
+<blockquote>城市、小区、户型、建筑面积。
+家庭成员、老人、孩子及宠物情况。
+毛坯或旧房翻新、预计交楼或动工时间。
+核心需求、偏好及参考图片。</blockquote></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q84" aria-describedby="d84">
+                <label><input type="radio" name="a84" value="确认">确认</label>
+                <label><input type="radio" name="a84" value="需修改">需修改</label>
+                <label><input type="radio" name="a84" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note84" rows="4" aria-label="咨询前准备资料备选文案" placeholder="请填写修改内容">房屋所在城市、户型面积、常住家人（及宠物）情况、毛坯或旧房翻新状态与预计动工时间；若已有原始平面图或几张喜欢的空间参考，一并附上即可。</textarea><textarea hidden rows="1" name="extra84" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q85">联系引导文案</strong>
+              <div id="d85"><p>确认以下三句话是否保留。</p>
+<blockquote>从一次聊天开始。
+不必等一切想清楚。加微信时请备注「住宅设计」。
+准备开始一个家时，不妨先聊聊。</blockquote></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q85" aria-describedby="d85">
+                <label><input type="radio" name="a85" value="确认">确认</label>
+                <label><input type="radio" name="a85" value="需修改">需修改</label>
+                <label><input type="radio" name="a85" value="不展示">不展示</label>
+              </div>
+              <small class="choice">确认保留原文，选「需修改」采用下方文案。</small><small class="prefill">已预填草稿，可直接使用或修改</small><textarea name="note85" rows="8" aria-label="联系引导文案备选文案" placeholder="请填写修改内容">如计划开始一个新家，可添加微信（备注「住宅设计」）或发邮件至〔联系邮箱〕与我们联系。来信时不必把所有问题都想清楚，只需随手告知房屋所在城市、户型面积、常住家人（及宠物）情况、毛坯或旧房翻新状态与预计动工时间；若已有原始平面图或几张喜欢的空间参考，一并附上即可。收到消息后，我们通常会在〔回复时效〕内回复（工作时间：〔工作时间〕），并约定一次〔首次沟通方式及是否收费说明〕的初步沟通，先聊聊你希望以后在屋里怎么生活。</textarea><textarea hidden rows="1" name="extra85" aria-label="确认补充说明" placeholder="补充说明（选填）"></textarea>
+            </div>
+          </div>
+        </div>
+        </details>
+      </section>
+      <section id="group5">
+        <details open>
+        <summary><h2><span>05</span><b>授权与上线</b><small></small></h2></summary>
+        <div class="fields">
+          <h3>5.1 案例展示授权</h3>
+          <div class="row">
+            <div><strong id="q86">和光</strong>
+              <div id="d86"><p>确认业主同意公开展示效果图、平面图及项目介绍。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q86" aria-describedby="d86">
+                <label><input type="radio" name="a86" value="确认">确认</label>
+                <label><input type="radio" name="a86" value="需修改">需修改</label>
+                <label><input type="radio" name="a86" value="不展示">不展示</label>
+              </div>
+              <textarea name="note86" hidden rows="2" aria-label="和光补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q87">林隐</strong>
+              <div id="d87"><p>确认业主同意公开展示效果图及项目介绍，如补充平面图请一并确认授权。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q87" aria-describedby="d87">
+                <label><input type="radio" name="a87" value="确认">确认</label>
+                <label><input type="radio" name="a87" value="需修改">需修改</label>
+                <label><input type="radio" name="a87" value="不展示">不展示</label>
+              </div>
+              <textarea name="note87" hidden rows="2" aria-label="林隐补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q88">同檐</strong>
+              <div id="d88"><p>确认业主同意公开展示效果图、各层平面图、方案对比及家庭居住情况。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q88" aria-describedby="d88">
+                <label><input type="radio" name="a88" value="确认">确认</label>
+                <label><input type="radio" name="a88" value="需修改">需修改</label>
+                <label><input type="radio" name="a88" value="不展示">不展示</label>
+              </div>
+              <textarea name="note88" hidden rows="2" aria-label="同檐补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q89">素材版权</strong>
+              <div id="d89"><p>确认效果图、施工图、个人肖像及品牌 Logo 均可用于个人作品集网站；如需署名，请提供署名信息。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q89" aria-describedby="d89">
+                <label><input type="radio" name="a89" value="确认">确认</label>
+                <label><input type="radio" name="a89" value="需修改">需修改</label>
+                <label><input type="radio" name="a89" value="不展示">不展示</label>
+              </div>
+              <textarea name="note89" hidden rows="2" aria-label="素材版权补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong><label id="q90" for="a90">合作项目署名</label></strong>
+              <div id="d90"><p>如涉及其他设计师、设计公司或效果图团队，请提供需要展示的合作方名称及分工。</p></div>
+            </div>
+            <textarea id="a90" name="a90" aria-describedby="d90" placeholder="填写合作方名称及分工，如无可填「无」" rows="3"></textarea>
+          </div>
+          <div class="row">
+            <div><strong id="q91">隐私检查</strong>
+              <div id="d91"><p>确认不公开业主姓名、小区名称、具体地址、房号等信息。现有两套施工图已裁除图签，请复核。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q91" aria-describedby="d91">
+                <label><input type="radio" name="a91" value="确认">确认</label>
+                <label><input type="radio" name="a91" value="需修改">需修改</label>
+                <label><input type="radio" name="a91" value="不展示">不展示</label>
+              </div>
+              <textarea name="note91" hidden rows="2" aria-label="隐私检查补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q92">匿名展示范围</strong>
+              <div id="d92"><p>确认各项目的城市、面积、年份、家庭结构等信息是否允许公开。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q92" aria-describedby="d92">
+                <label><input type="radio" name="a92" value="确认">确认</label>
+                <label><input type="radio" name="a92" value="需修改">需修改</label>
+                <label><input type="radio" name="a92" value="不展示">不展示</label>
+              </div>
+              <textarea name="note92" hidden rows="2" aria-label="匿名展示范围补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q93">案例免责声明</strong>
+              <div id="d93"><p>确认是否保留以下文字。</p>
+<blockquote>本页图像均为设计效果图，实际完成效果以现场为准。项目信息已做匿名处理。</blockquote></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q93" aria-describedby="d93">
+                <label><input type="radio" name="a93" value="确认">确认</label>
+                <label><input type="radio" name="a93" value="需修改">需修改</label>
+                <label><input type="radio" name="a93" value="不展示">不展示</label>
+              </div>
+              <textarea name="note93" hidden rows="2" aria-label="案例免责声明补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <h3>5.2 正式上线资料</h3>
+          <div class="row half">
+            <div><strong><label id="q94" for="a94">正式域名</label></strong>
+              <div id="d94"><p>提供已购买或准备使用的网站域名。</p></div>
+            </div>
+            <input class="entry" id="a94" name="a94" aria-describedby="d94" placeholder="请输入正式域名" inputmode="url">
+          </div>
+          <div class="row half">
+            <div><strong><label id="q95" for="a95">部署地区</label></strong>
+              <div id="d95"><p>确认采用中国大陆、香港或其他地区的服务器。</p></div>
+            </div>
+            <input class="entry" id="a95" name="a95" aria-describedby="d95" placeholder="请填写服务器所在地区">
+          </div>
+          <div class="row">
+            <div><strong><label id="q96" for="a96">ICP 备案号</label></strong>
+              <div id="d96"><p>如采用中国大陆服务器，请提供正式备案号，替换当前「粤ICP备XXXXXXXX号」。</p></div>
+            </div>
+            <input class="entry" id="a96" name="a96" aria-describedby="d96" placeholder="请填写正式备案号，或注明「不适用」">
+          </div>
+          <div class="row">
+            <div><strong id="q97">网站分享封面</strong>
+              <div id="d97"><p>确认现有分享封面是否采用，如需更换请提供最终图片。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q97" aria-describedby="d97">
+                <label><input type="radio" name="a97" value="确认">确认</label>
+                <label><input type="radio" name="a97" value="需修改">需修改</label>
+                <label><input type="radio" name="a97" value="不展示">不展示</label>
+              </div>
+              <textarea name="note97" hidden rows="2" aria-label="网站分享封面补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q98">搜索引擎收录</strong>
+              <div id="d98"><p>当前预览站禁止搜索引擎收录，请确认正式上线后是否开放收录。选择「确认」表示同意开放收录。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q98" aria-describedby="d98">
+                <label><input type="radio" name="a98" value="确认">确认</label>
+                <label><input type="radio" name="a98" value="需修改">需修改</label>
+                <label><input type="radio" name="a98" value="不展示">不展示</label>
+              </div>
+              <textarea name="note98" hidden rows="2" aria-label="搜索引擎收录补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div><strong id="q99">最终发布确认</strong>
+              <div id="d99"><p>确认个人资料、联系方式、三个案例、品牌文案及授权范围均已审核完毕，可以正式对外发布。</p></div>
+            </div>
+            <div>
+              <div class="opts" role="radiogroup" aria-labelledby="q99" aria-describedby="d99">
+                <label><input type="radio" name="a99" value="确认">确认</label>
+                <label><input type="radio" name="a99" value="需修改">需修改</label>
+                <label><input type="radio" name="a99" value="不展示">不展示</label>
+              </div>
+              <textarea name="note99" hidden rows="2" aria-label="最终发布确认补充说明" placeholder="请填写修改内容"></textarea>
+            </div>
+          </div>
+        </div>
+        </details>
+      </section>
+    </form>
+    <footer id="export">
+      <div class="actions">
+        <button type="button" id="copy"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1h-10A1.5 1.5 0 0 0 3 4.5V15a1 1 0 0 0 1 1h1"/></svg>复制填写结果</button>
+        <button type="button" id="download"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>生成提交包</button>
+      </div>
+      <p id="feedback" role="status">提交包为含附件的 JSON 文件，请下载后自行发送。复制仅含文字。</p>
+    </footer>
+    </div>
+  </div>
+</main>
+<dialog aria-labelledby="manual">
+  <b id="manual">未能自动复制，请手动全选并复制</b>
+  <textarea readonly rows="10" aria-label="填写结果"></textarea>
+  <button type="button">关闭</button>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  const form = document.querySelector('form');
+  const status = document.querySelector('.status');
+  const save = document.getElementById('save');
+  const feedback = document.getElementById('feedback');
+  const defaultFeedback = feedback.textContent;
+  const storageKey = 'sodesign:v2:' + location.pathname;
+  const warning = document.getElementById('warning');
+  const download = document.getElementById('download');
+  const uploadLabels = {
+    a4:'个人照片', a12:'微信二维码', a27:'和光施工图', a28:'和光补充图片',
+    a37:'林隐平面图', a38:'林隐补充图片', a51:'地板对比图', a52:'同檐施工图',
+    a53:'同檐补充图片', a89:'品牌 Logo', a97:'分享封面'
+  };
+  let draft = {}, files = {}, unsaved = false;
+  const lookup = (key, fallback = '') => typeof draft[key] === 'string' ? draft[key] : fallback;
+
+  function report(message, success = '草稿已保存至本机') {
+    status.classList.toggle('warn', !!message);
+    document.getElementById('statusIcon').setAttribute('d', message ? 'M12 7v6m0 3v.5' : 'm8 12 2.8 2.8L16.5 9');
+    save.textContent = message ? '请及时下载备份' : success;
+    warning.hidden = !message;
+    warning.textContent = message;
+  }
+  try {
+    draft = JSON.parse(localStorage.getItem(storageKey)) || {};
+    files = JSON.parse(localStorage.getItem(storageKey + ':files')) || {};
+    if (draft.missing) report('上次有附件未保存，请重新添加后再生成提交包。');
+    else if (Object.keys(draft).length) report('', '已恢复本机草稿');
+  } catch {
+    report('无法读取本机草稿，请在离开前生成提交包。');
+  }
+
+  // Keep keystrokes independent of image serialization. Prioritize text on quota errors.
+  function persist(changedFiles = false) {
+    feedback.textContent = defaultFeedback;
+    try {
+      try {
+        if (changedFiles) {
+          localStorage.setItem(storageKey + ':files', JSON.stringify(files));
+          unsaved = false;
+          draft.missing = false;
+        }
+        localStorage.setItem(storageKey, JSON.stringify(draft));
+      } catch {
+        localStorage.removeItem(storageKey + ':files');
+        unsaved = Object.values(files).some(list => list.length);
+        draft.missing = unsaved || draft.missing;
+        localStorage.setItem(storageKey, JSON.stringify(draft));
+      }
+      report(unsaved ? '空间不足，仅保存文字。当前附件仍可导出，请在离开前生成提交包。'
+        : draft.missing ? '上次有附件未保存，请重新添加。' : '');
+    } catch {
+      report('无法保存草稿，请在离开前生成提交包。');
+    }
+  }
+
+  async function encode(file, pdf, name) {
+    if (pdf && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name))) {
+      if (await file.slice(0,5).text() !== '%PDF-') throw Error();
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({name:file.name, data:reader.result.replace(/^data:[^;]*/, 'data:application/pdf')});
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+    if (!/^image\/(png|jpeg|webp|avif|gif|bmp|heic|heif)$/i.test(file.type)) throw Error();
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    try {
+      await img.decode();
+      const ratio = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * ratio));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * ratio));
+      const ctx = canvas.getContext('2d');
+      const png = name === 'a12' || name === 'a89';
+      if (!png) {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const data = canvas.toDataURL(png ? 'image/png' : 'image/jpeg', .83);
+      if (!data.startsWith('data:image/')) throw Error();
+      return {name:file.name, width:canvas.width, height:canvas.height, data};
+    } finally {
+      URL.revokeObjectURL(img.src);
+    }
+  }
+
+  let pending = 0;
+  function setupFiles(row, name) {
+    const pdf = ['a27','a37','a52'].includes(name);
+    const list = files[name] ||= [];
+    const zone = document.createElement('div');
+    zone.className = 'files';
+    zone.innerHTML = '<input hidden type="file" multiple><button type="button" class="drop">＋ 上传' +
+      uploadLabels[name] + '<span>点击或拖拽 · 图片最长边 1600px' + (pdf ? ' · 可附 PDF 原件' : '') +
+      '</span></button><div class="files"></div><small class="error" role="status"></small>';
+    row.append(zone);
+    const [input, button, gallery, error] = zone.children;
+    input.accept = pdf ? 'image/*,application/pdf' : 'image/*';
+    function render() {
+      gallery.replaceChildren();
+      list.forEach((file, index) => {
+        const item = document.createElement('div');
+        item.className = 'file';
+        if (file.data.startsWith('data:image/')) {
+          const preview = new Image();
+          preview.alt = uploadLabels[name];
+          preview.src = file.data;
+          item.append(preview);
+        }
+        const label = document.createElement('span');
+        label.textContent = file.name + (file.width ? ' · ' + file.width + ' × ' + file.height : ' · PDF');
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = '删除';
+        remove.setAttribute('aria-label', '删除 ' + file.name);
+        remove.onclick = () => {
+          list.splice(index, 1);
+          render();
+          updateProgress();
+          persist(true);
+        };
+        item.append(label, remove);
+        gallery.append(item);
+      });
+    }
+    async function add(batch) {
+      pending++;
+      download.disabled = true;
+      error.textContent = '正在处理附件…';
+      const failed = [];
+      for (const file of batch) {
+        try {
+          list.push(await encode(file, pdf, name));
+          render();
+          updateProgress();
+        } catch {
+          failed.push(file.name);
+        }
+      }
+      error.textContent = failed.length ? '无法读取 ' + failed.join('、') + '，请检查格式或换用 JPG、PNG。' : '';
+      if (failed.length < batch.length) persist(true);
+      download.disabled = --pending > 0;
+    }
+    button.onclick = () => input.click();
+    input.onchange = () => {
+      const batch = Array.from(input.files);
+      input.value = '';
+      add(batch);
+    };
+    button.ondragover = e => { e.preventDefault(); button.classList.add('over'); };
+    button.ondragleave = () => button.classList.remove('over');
+    button.ondrop = e => {
+      e.preventDefault();
+      button.classList.remove('over');
+      add(Array.from(e.dataTransfer.files));
+    };
+    render();
+  }
+
+  const links = document.querySelectorAll('nav a');
+  const groups = Array.from(form.querySelectorAll('section'), (section, index) => {
+    const link = links[index];
+    link.addEventListener('click', () => { section.querySelector('details').open = true; });
+    const rows = Array.from(section.querySelectorAll('.row'), row => {
+      const name = row.querySelector('input, textarea').name;
+      const field = form.elements.namedItem(name);
+      const note = row.querySelector('textarea[name^=note]');
+      const title = row.querySelector('strong').textContent;
+      let previous = row.previousElementSibling;
+      while (previous && previous.matches('p')) previous = previous.previousElementSibling;
+      const heading = previous && previous.matches('h3') ? previous.textContent : '';
+      field.value = lookup(name, field.value);
+      const extra = row.querySelector('textarea[name^=extra]');
+      if (note) {
+        const key = 'note' + name.slice(1);
+        const confirmKey = 'extra' + name.slice(1);
+        if (extra) {
+          note.value = lookup(key, note.defaultValue);
+          extra.value = lookup(confirmKey);
+        }
+        function showNote() {
+          if (extra) {
+            extra.hidden = field.value !== '确认';
+            return;
+          }
+          const changing = field.value === '需修改';
+          note.hidden = !changing && field.value !== '确认';
+          note.name = changing ? key : confirmKey;
+          note.value = note.hidden ? '' : lookup(note.name);
+          note.rows = changing ? 3 : 1;
+          note.placeholder = changing ? '请填写修改内容或替换文案' : '补充说明（选填）';
+          note.setAttribute('aria-label', title + (changing ? '修改内容' : '补充说明'));
+        }
+        showNote();
+        row.querySelector('.opts').addEventListener('change', showNote);
+      }
+      if (uploadLabels[name]) setupFiles(row, name);
+      return {name, field, note, extra, title, heading};
+    });
+    return {
+      link, section, rows,
+      title: section.querySelector('h2 b').textContent,
+      count: link.querySelector('small'),
+      summary: section.querySelector('h2 small')
+    };
+  });
+
+  const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
+  document.getElementById('amount').textContent = total;
+  function updateProgress() {
+    let filled = 0;
+    for (const group of groups) {
+      const count = group.rows.filter(row => row.field.value.trim() || (!row.note && files[row.name]?.length)).length;
+      filled += count;
+      group.count.textContent = count + ' / ' + group.rows.length;
+      group.summary.textContent = '已填 ' + count + ' / ' + group.rows.length;
+    }
+    document.getElementById('filled').textContent = filled;
+    document.getElementById('meter').style.width = 100 * filled / total + '%';
+    const bio = document.getElementById('a5').value.replace(/\s/g, '');
+    document.getElementById('bioCount').textContent = Array.from(bio).length + ' 字';
+  }
+
+  function record(event) {
+    const field = event.target;
+    if (!field.name || (field.type === 'radio' && !field.checked)) return;
+    draft[field.name] = field.value;
+    updateProgress();
+    persist();
+  }
+  form.addEventListener('input', record);
+  form.addEventListener('change', event => {
+    if (event.target.value !== draft[event.target.name]) record(event);
+  });
+  form.addEventListener('submit', event => event.preventDefault());
+
+  function highlight() {
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    let current = groups[0];
+    for (const group of groups) {
+      if (group.section.getBoundingClientRect().top <= offset + 32) current = group;
+    }
+    if (!current.link.hasAttribute('aria-current')) {
+      for (const link of links) link.removeAttribute('aria-current');
+      current.link.setAttribute('aria-current', 'location');
+    }
+  }
+  updateProgress();
+  highlight();
+  window.addEventListener('scroll', highlight, {passive: true});
+  window.addEventListener('resize', highlight);
+  form.addEventListener('toggle', highlight, true);
+
+
+  function result() {
+    const lines = [document.title, '已填写 ' + document.getElementById('total').textContent];
+    for (const group of groups) {
+      lines.push('', '【' + group.title + '】');
+      for (const {name, field, title, heading, note, extra: supplement} of group.rows) {
+        if (heading) lines.push('', heading);
+        const value = field.value.trim() || '未填写';
+        const active = supplement && field.value !== '需修改' ? supplement : note;
+        const extra = active && !active.hidden ? active.value.trim() : '';
+        lines.push(title + '：' + value + (extra ? ' — ' + extra : ''));
+        if (supplement && !field.value && note.value.trim()) lines.push('备选文案：' + note.value.trim());
+        if (files[name]?.length) lines.push('附件：' + files[name].map(f => f.name).join('、'));
+      }
+    }
+    return lines.join('\n').replace(/\r?\n/g, '\r\n');
+  }
+
+  const dialog = document.querySelector('dialog');
+  dialog.querySelector('button').addEventListener('click', () => {
+    if (dialog.close) dialog.close();
+    else dialog.removeAttribute('open');
+  });
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = result();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = dialog.querySelector('textarea');
+      area.value = text;
+      if (dialog.showModal) dialog.showModal();
+      else {
+        dialog.setAttribute('open', '');
+        dialog.scrollIntoView();
+      }
+      area.focus();
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      try {
+        if (!document.execCommand('copy')) return;
+      } catch {
+        return;
+      }
+      dialog.querySelector('button').click();
+    }
+    feedback.textContent = '已复制填写结果';
+  });
+
+  document.getElementById('download').addEventListener('click', () => {
+    try {
+      const fields = {};
+      for (const {rows} of groups) {
+        for (const {name, field, note, extra} of rows) {
+          fields[name] = field.value;
+          if (note) {
+            fields['note' + name.slice(1)] = extra || field.value === '需修改' ? note.value : '';
+            fields['extra' + name.slice(1)] = field.value === '确认' ? (extra || note).value : '';
+          }
+        }
+      }
+      const data = {fields, attachments: files, text: result()};
+      const blob = new Blob([JSON.stringify(data)], {type: 'application/json'});
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'SoDesign-设计师资料确认.json';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      feedback.textContent = '已生成 JSON 提交包，请将下载的文件发送给对接人。';
+    } catch {
+      feedback.textContent = '下载失败，请复制填写结果。';
+    }
+  });
+})();
+</script>
+</body>
+</html>
